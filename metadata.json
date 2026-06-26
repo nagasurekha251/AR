@@ -1,0 +1,11 @@
+{
+  "name": "Remix: Remix: Remix: AR Study Companion",
+  "description": "A premium AR-powered mobile study companion with AI OCR, summaries, 3D visualization, animated guides, and an interactive study chatbot.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

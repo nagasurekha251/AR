@@ -1,0 +1,31 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    match /test/connection {
+      allow read: if true;
+    }
+
+    match /users/{userId} {
+      // Allow read/write for own user document
+      allow read, write: if isOwner(userId);
+      
+      // Allow read/write for all subcollections
+      match /{document=**} {
+        allow read, write: if isOwner(userId);
+      }
+    }
+    match /feedbacks/{feedbackId} {
+      allow read: if true;
+      allow write: if true;
+    }
+  }
+}

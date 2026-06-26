@@ -1,0 +1,126 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  
+  --color-silver-50: #f5f5f7;
+  --color-silver-100: #e5e5eb;
+  --color-silver-200: #d1d1db;
+  --color-silver-300: #b0b0bc;
+  --color-silver-400: #8e8e9c;
+  --color-silver-500: #6e6e7d;
+  --color-silver-600: #555562;
+  --color-silver-700: #3f3f4a;
+  --color-silver-800: #2a2a32;
+  --color-silver-900: #15151a;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 15px rgba(255, 255, 255, 0.1), 0 0 2px rgba(255, 255, 255, 0.05); }
+  50% { box-shadow: 0 0 30px rgba(255, 255, 255, 0.45), 0 0 8px rgba(255, 255, 255, 0.2); }
+}
+
+@keyframes scan-line {
+  0% { top: 0%; opacity: 0.8; }
+  50% { opacity: 1; }
+  100% { top: 100%; opacity: 0.1; }
+}
+
+@keyframes dash {
+  to {
+    stroke-dashoffset: -40;
+  }
+}
+
+@keyframes flowProgress {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3s infinite ease-in-out;
+}
+
+.animate-scan-line {
+  animation: scan-line 3s linear infinite;
+}
+
+@utility animate-dash {
+  animation: dash 1s linear infinite;
+}
+
+/* Glassmorphism Classes */
+.glass-panel {
+  background: rgba(26, 26, 32, 0.65);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-panel-light {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.silver-metallic-text {
+  background: linear-gradient(135deg, #ffffff 0%, #b0b0bc 50%, #ffffff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
+}
+
+.silver-border {
+  border-image: linear-gradient(to right, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.2)) 1;
+}
+
+/* Hide scrollbar defaults */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* Premium Icon Pop-Up and Elastic spring animations on hover */
+.lucide {
+  transition: transform 0.3s cubic-bezier(0.34, 1.6, 0.64, 1), color 0.2s ease, filter 0.3s ease;
+}
+
+/* Elevate and pop icons inside hovered buttons, cards, list items or when hovered directly */
+.lucide:hover,
+button:hover .lucide,
+[role="button"]:hover .lucide,
+.group:hover .lucide {
+  transform: scale(1.2) translateY(-2px) !important;
+  filter: drop-shadow(0 4px 8px rgba(245, 158, 11, 0.45));
+}
+
+/* Active pressed state for mechanical feeling */
+button:active .lucide {
+  transform: scale(0.9) !important;
+}

@@ -1,0 +1,48 @@
+{
+  "entities": {
+    "Progress": {
+      "title": "Progress",
+      "description": "User progress data",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "totalScans": { "type": "number" },
+        "studyHours": { "type": "number" },
+        "topicsLearned": { "type": "number" },
+        "arSessions": { "type": "number" },
+        "quizzesCompleted": { "type": "number" },
+        "averageQuizScore": { "type": "number" },
+        "currentStreak": { "type": "number" },
+        "longestStreak": { "type": "number" },
+        "xp": { "type": "number" },
+        "level": { "type": "number" },
+        "dailyGoalCompleted": { "type": "number" },
+        "weeklyGoalCompleted": { "type": "number" },
+        "monthlyGoalCompleted": { "type": "number" }
+      },
+      "required": ["userId"]
+    },
+    "Activity": {
+      "title": "Activity",
+      "description": "User activity log",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "activityType": { "type": "string" },
+        "title": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "activityType", "title", "timestamp"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/progress": {
+      "schema": "Progress",
+      "description": "User progress stats"
+    },
+    "/users/{userId}/activities": {
+      "schema": "Activity",
+      "description": "User activity timeline"
+    }
+  }
+}
